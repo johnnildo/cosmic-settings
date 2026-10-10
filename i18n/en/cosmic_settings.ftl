@@ -1156,3 +1156,26 @@ system-and-app-updates = System & application updates
     .schedule = Automatic update schedule
     .automatic-toggle = Enable automatic updates
     .notifications-toggle = Update notifications
+
+## System & Accounts: Remote Desktop
+
+remote-desktop = Remote Desktop
+    .desc = Connect to this computer from another device, with Windows' Remote Desktop Connection or another RDP client
+
+remote-desktop-enable = Remote Desktop
+    .desc = Turning it off stops new connections; one already open stays connected
+    .missing = cosmic-rdp-server is not installed
+remote-desktop-port = Port
+    .desc = Remote Desktop clients connect on this port; 3389 is the standard one
+    .invalid = Choose a port from 1024 to 65535
+remote-desktop-account = Your account
+remote-desktop-allow = Allow Remote Desktop connections to my account
+    .desc = You sign in with your usual password
+remote-desktop-connect = How to connect
+    .name = PC name
+    .tailscale = Tailscale
+    .network = Local network ({ $iface })
+remote-desktop-password-title = Allow Remote Desktop
+remote-desktop-password-body = Enter your password once. Remote Desktop clients can then sign in with it, and changing your password later keeps them in step.
+remote-desktop-allow-button = Allow
+remote-desktop-wrong-password = That password is not correct

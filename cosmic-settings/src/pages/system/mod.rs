@@ -7,6 +7,8 @@ pub mod about;
 pub mod info;
 #[cfg(feature = "pop-os")]
 pub mod os_updates;
+#[cfg(feature = "page-remote-desktop")]
+pub mod remote_desktop;
 #[cfg(feature = "page-users")]
 pub mod users;
 
@@ -39,6 +41,11 @@ impl page::AutoBind<crate::pages::Message> for Page {
         #[cfg(feature = "page-users")]
         {
             page = page.sub_page::<users::Page>();
+        }
+
+        #[cfg(feature = "page-remote-desktop")]
+        {
+            page = page.sub_page::<remote_desktop::Page>();
         }
 
         #[cfg(feature = "page-about")]

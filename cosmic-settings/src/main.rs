@@ -162,6 +162,9 @@ pub enum PageCommands {
     /// Touchpad settings page
     #[cfg(feature = "page-input")]
     Touchpad,
+    /// Remote Desktop settings page
+    #[cfg(feature = "page-remote-desktop")]
+    RemoteDesktop,
     /// Users settings page
     #[cfg(feature = "page-users")]
     Users,

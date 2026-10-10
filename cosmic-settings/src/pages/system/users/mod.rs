@@ -632,6 +632,8 @@ impl Page {
 
                 let uid = user.id;
                 let password_hashed = hash_password(&user.password);
+                #[cfg(feature = "page-remote-desktop")]
+                let password_plain = user.password.clone();
 
                 return cosmic::Task::future(async move {
                     let Ok(conn) = zbus::Connection::system().await else {
@@ -648,6 +650,13 @@ impl Page {
                     .await
                     {
                         tracing::error!(?why, "failed to set password");
+                    } else {
+                        // Users sets a ready-made crypt hash, which PAM never sees, so
+                        // the Remote Desktop hash has to be refreshed here.
+                        #[cfg(feature = "page-remote-desktop")]
+                        if uid == u64::from(rustix::process::getuid().as_raw()) {
+                            super::remote_desktop::refresh_own_hash(password_plain).await;
+                        }
                     }
                 })
                 .discard();
