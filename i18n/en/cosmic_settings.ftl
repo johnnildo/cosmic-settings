@@ -1179,3 +1179,30 @@ remote-desktop-password-title = Allow Remote Desktop
 remote-desktop-password-body = Enter your password once. Remote Desktop clients can then sign in with it, and changing your password later keeps them in step.
 remote-desktop-allow-button = Allow
 remote-desktop-wrong-password = That password is not correct
+
+## System & Accounts: Sign-in options
+
+sign-in-options = Sign-in options
+    .desc = PIN sign-in with a game controller
+
+sign-in-pin = PIN (game controller)
+    .desc = At the login or lock screen, press A or Start on a controller and enter the PIN. It works on this computer's screen only; Remote Desktop still asks for your password.
+    .set = A PIN is set up for your account.
+    .unset = No PIN is set up for your account.
+    .missing = cosmic-pin is not installed.
+    .stopped = The PIN service is not running. Start it with: systemctl start cosmic-pin.socket
+sign-in-pin-setup = Set up
+sign-in-pin-change = Change
+sign-in-pin-remove = Remove
+sign-in-pin-setup-title = Set up a PIN
+sign-in-pin-change-title = Change your PIN
+sign-in-pin-setup-body = Enter your password, then a PIN of 4 to 8 digits. The PIN unlocks your password from this computer's security chip, so your keyring and saved passwords open as usual.
+sign-in-pin-new = New PIN
+sign-in-pin-confirm = Confirm PIN
+sign-in-pin-save = Save
+sign-in-pin-busy = Setting up the PIN; this takes a few seconds...
+sign-in-pin-digits = A PIN is 4 to 8 digits
+sign-in-pin-mismatch = The PINs do not match
+sign-in-pin-wrong-password = That password is not correct
+sign-in-pin-remove-title = Remove your PIN?
+sign-in-pin-remove-body = You will sign in with your password again, on every screen.

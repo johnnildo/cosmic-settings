@@ -144,6 +144,8 @@ impl SettingsApp {
             PageCommands::OsUpdates => self.pages.page_id::<system::os_updates::Page>(),
             #[cfg(feature = "page-remote-desktop")]
             PageCommands::RemoteDesktop => self.pages.page_id::<system::remote_desktop::Page>(),
+            #[cfg(feature = "page-sign-in")]
+            PageCommands::SignInOptions => self.pages.page_id::<system::sign_in::Page>(),
             #[cfg(feature = "page-users")]
             PageCommands::Users => self.pages.page_id::<system::users::Page>(),
             #[cfg(feature = "page-networking")]
@@ -435,6 +437,12 @@ impl cosmic::Application for SettingsApp {
                 #[cfg(feature = "page-remote-desktop")]
                 crate::pages::Message::RemoteDesktop(message) => {
                     if let Some(page) = self.pages.page_mut::<system::remote_desktop::Page>() {
+                        return page.update(message).map(Into::into);
+                    }
+                }
+                #[cfg(feature = "page-sign-in")]
+                crate::pages::Message::SignIn(message) => {
+                    if let Some(page) = self.pages.page_mut::<system::sign_in::Page>() {
                         return page.update(message).map(Into::into);
                     }
                 }

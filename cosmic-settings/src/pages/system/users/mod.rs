@@ -632,7 +632,7 @@ impl Page {
 
                 let uid = user.id;
                 let password_hashed = hash_password(&user.password);
-                #[cfg(feature = "page-remote-desktop")]
+                #[cfg(any(feature = "page-remote-desktop", feature = "page-sign-in"))]
                 let password_plain = user.password.clone();
 
                 return cosmic::Task::future(async move {
@@ -653,9 +653,12 @@ impl Page {
                     } else {
                         // Users sets a ready-made crypt hash, which PAM never sees, so
                         // the Remote Desktop hash has to be refreshed here.
-                        #[cfg(feature = "page-remote-desktop")]
+                        #[cfg(any(feature = "page-remote-desktop", feature = "page-sign-in"))]
                         if uid == u64::from(rustix::process::getuid().as_raw()) {
-                            super::remote_desktop::refresh_own_hash(password_plain).await;
+                            #[cfg(feature = "page-remote-desktop")]
+                            super::remote_desktop::refresh_own_hash(password_plain.clone()).await;
+                            #[cfg(feature = "page-sign-in")]
+                            super::sign_in::refresh_pin(password_plain).await;
                         }
                     }
                 })

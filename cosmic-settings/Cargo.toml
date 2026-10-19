@@ -144,6 +144,7 @@ linux = [
     "page-power",
     "page-region",
     "page-remote-desktop",
+    "page-sign-in",
     "page-sound",
     "page-users",
     "page-window-management",
@@ -193,6 +194,7 @@ page-region = [
 ]
 page-sound = ["dep:cosmic-settings-audio-client", "dep:cosmic-settings-sound"]
 page-remote-desktop = []
+page-sign-in = []
 page-users = ["xdg-portal", "dep:accounts-zbus", "dep:zbus", "dep:zbus_polkit"]
 page-window-management = ["cosmic-comp-config", "dep:cosmic-settings-config"]
 page-workspaces = ["cosmic-comp-config"]

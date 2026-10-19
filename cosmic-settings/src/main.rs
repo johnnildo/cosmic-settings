@@ -165,6 +165,9 @@ pub enum PageCommands {
     /// Remote Desktop settings page
     #[cfg(feature = "page-remote-desktop")]
     RemoteDesktop,
+    /// Sign-in options settings page
+    #[cfg(feature = "page-sign-in")]
+    SignInOptions,
     /// Users settings page
     #[cfg(feature = "page-users")]
     Users,

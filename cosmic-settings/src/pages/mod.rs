@@ -39,6 +39,8 @@ pub enum Message {
     About(system::about::Message),
     #[cfg(feature = "page-remote-desktop")]
     RemoteDesktop(system::remote_desktop::Message),
+    #[cfg(feature = "page-sign-in")]
+    SignIn(system::sign_in::Message),
     Appearance(desktop::appearance::Message),
     AppearanceTheme(desktop::appearance::Message),
     AppearancePreview(Option<cosmic::theme::Theme>),
