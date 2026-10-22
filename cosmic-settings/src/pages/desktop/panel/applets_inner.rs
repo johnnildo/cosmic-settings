@@ -568,7 +568,9 @@ impl<'a> TryFrom<Cow<'a, Path>> for Applet<'static> {
         let content = std::fs::read_to_string(path.as_ref())?;
         let languages = freedesktop_desktop_entry::get_languages_from_env();
         let entry = DesktopEntry::from_str(path.as_ref(), &content, Some(&languages))?;
-        if entry.desktop_entry("X-CosmicApplet").is_none() {
+        if entry.desktop_entry("X-CosmicApplet").is_none()
+            && !flatpak_applet_keys(path.as_ref(), &content).contains_key("X-CosmicApplet")
+        {
             anyhow::bail!("Not an applet");
         }
 
@@ -1324,4 +1326,78 @@ impl<'a, Message: 'static + Clone> From<AppletReorderList<'a, Message>> for Elem
 #[derive(Debug, Clone)]
 pub enum State {
     DndIcon(ReorderWidgetState),
+}
+
+/// COSMIC's applet keys, read from a Flatpak applet's own desktop file when the exported
+/// copy lacks them. Flatpak 1.18 (CVE-2026-97027) exports only allowlisted keys, and none
+/// of these are on its list. Deliberately not here: anything about the sandbox, such as
+/// `X-HostWaylandDisplay`, which stays as Flatpak exported it.
+const FLATPAK_APPLET_KEYS: &[&str] = &[
+    "X-CosmicApplet",
+    "X-CosmicHoverPopup",
+    "X-CosmicShrinkable",
+    "X-OverflowPriority",
+    "X-CosmicOverflowPriority",
+    "X-OverflowMinSize",
+    "X-CosmicOverflowMinSize",
+];
+
+fn flatpak_applet_keys(
+    exported: &std::path::Path,
+    content: &str,
+) -> std::collections::HashMap<String, String> {
+    flatpak_original(exported, content)
+        .map(|original| {
+            FLATPAK_APPLET_KEYS
+                .iter()
+                .filter_map(|key| Some((key.to_string(), desktop_value(&original, key)?)))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// The app's own desktop file, for one Flatpak exported as
+/// `<installation>/exports/share/applications/<file>`.
+fn flatpak_original(exported: &std::path::Path, content: &str) -> Option<String> {
+    let id = desktop_value(content, "X-Flatpak")?;
+    if id.is_empty()
+        || !id
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-'))
+    {
+        return None;
+    }
+    let applications = exported.parent()?;
+    let share = applications.parent()?;
+    let exports = share.parent()?;
+    if applications.file_name()? != "applications"
+        || share.file_name()? != "share"
+        || exports.file_name()? != "exports"
+    {
+        return None;
+    }
+    let original = exports
+        .parent()?
+        .join("app")
+        .join(&id)
+        .join("current/active/files/share/applications")
+        .join(exported.file_name()?);
+    std::fs::read_to_string(original).ok()
+}
+
+/// `key` in the `[Desktop Entry]` group.
+fn desktop_value(text: &str, key: &str) -> Option<String> {
+    let mut in_entry = false;
+    for line in text.lines().map(str::trim) {
+        if line.starts_with('[') {
+            in_entry = line == "[Desktop Entry]";
+        } else if in_entry {
+            if let Some((name, value)) = line.split_once('=') {
+                if name.trim() == key {
+                    return Some(value.trim().to_owned());
+                }
+            }
+        }
+    }
+    None
 }
