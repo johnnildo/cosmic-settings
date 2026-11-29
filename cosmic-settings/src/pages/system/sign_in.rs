@@ -179,6 +179,9 @@ impl Page {
                     error: None,
                     busy: false,
                 });
+                // Settings draws only the selected page's dialog, and from search results
+                // that is another page: go to this one so the dialog shows.
+                return Task::done(crate::app::Message::Page(self.entity));
             }
 
             Message::Remove => {
@@ -186,6 +189,9 @@ impl Page {
                     error: None,
                     busy: false,
                 });
+                // Settings draws only the selected page's dialog, and from search results
+                // that is another page: go to this one so the dialog shows.
+                return Task::done(crate::app::Message::Page(self.entity));
             }
 
             Message::Input(which, input) => {

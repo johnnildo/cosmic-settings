@@ -1185,8 +1185,8 @@ remote-desktop-wrong-password = That password is not correct
 sign-in-options = Sign-in options
     .desc = PIN sign-in with a game controller
 
-sign-in-pin = PIN (game controller)
-    .desc = At the login or lock screen, press A or Start on a controller and enter the PIN. It works on this computer's screen only; Remote Desktop still asks for your password.
+sign-in-pin = PIN
+    .desc = Sign in and unlock with a PIN instead of your password. Where PIN sign-in is the default, the login and lock screens ask for it straight away; otherwise press A or Start on a game controller. It works on this computer's screen only; Remote Desktop still asks for your password.
     .set = A PIN is set up for your account.
     .unset = No PIN is set up for your account.
     .missing = cosmic-pin is not installed.
