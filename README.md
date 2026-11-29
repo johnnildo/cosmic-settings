@@ -1,5 +1,10 @@
 # COSMIC Settings
 
+> **Unofficial fork.** This branch carries my personal changes on top of COSMIC 1.12.0 (epoch-1.12.0): Remote Desktop and Sign-in options pages.
+> It is not affiliated with or endorsed by System76; the real project is https://github.com/pop-os/cosmic-settings.
+> Same licence as upstream (GPL-3.0, see the licence file); the commits on this branch show what changed and when.
+> Built with heavy help from an AI coding assistant (Claude), under my direction and review.
+
 The settings application for the [COSMIC desktop environment][cosmic-epoch].
 
 ## Translators
