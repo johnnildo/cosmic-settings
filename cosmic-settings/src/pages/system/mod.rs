@@ -7,6 +7,8 @@ pub mod about;
 pub mod info;
 #[cfg(feature = "pop-os")]
 pub mod os_updates;
+#[cfg(feature = "page-quick-share")]
+pub mod quick_share;
 #[cfg(feature = "page-remote-desktop")]
 pub mod remote_desktop;
 #[cfg(feature = "page-sign-in")]
@@ -53,6 +55,11 @@ impl page::AutoBind<crate::pages::Message> for Page {
         #[cfg(feature = "page-remote-desktop")]
         {
             page = page.sub_page::<remote_desktop::Page>();
+        }
+
+        #[cfg(feature = "page-quick-share")]
+        {
+            page = page.sub_page::<quick_share::Page>();
         }
 
         #[cfg(feature = "page-about")]

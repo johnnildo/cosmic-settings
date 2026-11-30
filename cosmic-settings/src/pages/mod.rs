@@ -37,6 +37,8 @@ pub enum Message {
     AccessibilityShortcuts(input::keyboard::shortcuts::ShortcutMessage),
     #[cfg(feature = "page-about")]
     About(system::about::Message),
+    #[cfg(feature = "page-quick-share")]
+    QuickShare(system::quick_share::Message),
     #[cfg(feature = "page-remote-desktop")]
     RemoteDesktop(system::remote_desktop::Message),
     #[cfg(feature = "page-sign-in")]

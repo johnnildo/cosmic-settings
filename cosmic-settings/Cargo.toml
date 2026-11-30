@@ -143,6 +143,7 @@ linux = [
     "page-networking",
     "page-power",
     "page-region",
+    "page-quick-share",
     "page-remote-desktop",
     "page-sign-in",
     "page-sound",
@@ -193,6 +194,7 @@ page-region = [
     "dep:accounts-zbus",
 ]
 page-sound = ["dep:cosmic-settings-audio-client", "dep:cosmic-settings-sound"]
+page-quick-share = ["dep:zbus", "xdg-portal"]
 page-remote-desktop = []
 page-sign-in = []
 page-users = ["xdg-portal", "dep:accounts-zbus", "dep:zbus", "dep:zbus_polkit"]

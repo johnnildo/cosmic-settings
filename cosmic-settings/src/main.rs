@@ -162,6 +162,9 @@ pub enum PageCommands {
     /// Touchpad settings page
     #[cfg(feature = "page-input")]
     Touchpad,
+    /// Quick Share settings page
+    #[cfg(feature = "page-quick-share")]
+    QuickShare,
     /// Remote Desktop settings page
     #[cfg(feature = "page-remote-desktop")]
     RemoteDesktop,

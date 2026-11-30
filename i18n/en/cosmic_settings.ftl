@@ -1206,3 +1206,24 @@ sign-in-pin-mismatch = The PINs do not match
 sign-in-pin-wrong-password = That password is not correct
 sign-in-pin-remove-title = Remove your PIN?
 sign-in-pin-remove-body = You will sign in with your password again, on every screen.
+
+## System & Accounts: Quick Share
+
+quick-share = Quick Share
+    .desc = Receive files, links and text from Android phones and tablets on the same network
+quick-share-enable = Receive with Quick Share
+    .desc = Phones on this network can send to this computer while it is visible
+    .missing = The Quick Share receiver (pombo) is not installed
+quick-share-visibility = Who can see this computer
+    .hidden = No one
+    .timed = Everyone, for { $minutes } minutes
+    .always = Everyone, always
+    .until = Visible until { $time }
+quick-share-receiving = Receiving
+quick-share-name = Device name
+    .desc = The name phones show in the Quick Share list
+quick-share-folder = Save files to
+    .change = Change…
+    .choose = Choose where received files go
+quick-share-ask = Ask before saving
+    .desc = Shows who is sending, the files and a PIN to compare. When off, anyone on this network can send files while this computer is visible.
